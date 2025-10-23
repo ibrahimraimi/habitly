@@ -11,6 +11,8 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Text } from "@/components/ui/text";
+import { useAuth } from "@/hooks/auth-context";
+import { useRouter } from "expo-router";
 import { useRef, useState } from "react";
 
 export default function AuthScreen() {
@@ -19,15 +21,8 @@ export default function AuthScreen() {
   const [password, setPassword] = useState<string>("");
   const [error, setError] = useState<string | null>();
 
-  function handleSwitchMode() {
-    setIsSignUp((prev) => !prev);
-  }
-
-  const passwordInputRef = useRef<TextInput>(null);
-
-  function onEmailSubmitEditing() {
-    passwordInputRef.current?.focus();
-  }
+  const { signIn, signUp } = useAuth();
+  const router = useRouter();
 
   async function handleAuth() {
     if (!email || !password) {
@@ -41,6 +36,31 @@ export default function AuthScreen() {
     }
 
     setError(null);
+    if (isSignUp) {
+      const error = await signUp(email, password);
+      if (error) {
+        setError(error);
+        return;
+      }
+    } else {
+      const error = await signIn(email, password);
+      if (error) {
+        setError(error);
+        return;
+      }
+
+      router.replace("/");
+    }
+  }
+
+  function handleSwitchMode() {
+    setIsSignUp((prev) => !prev);
+  }
+
+  const passwordInputRef = useRef<TextInput>(null);
+
+  function onEmailSubmitEditing() {
+    passwordInputRef.current?.focus();
   }
 
   return (

@@ -1,6 +1,10 @@
-import { Text, View } from "react-native";
+import { Button } from "@/components/ui/button";
+import { Text } from "@/components/ui/text";
+import { useAuth } from "@/hooks/auth-context";
+import { View } from "react-native";
 
 export default function Index() {
+  const { signOut } = useAuth();
   return (
     <View
       style={{
@@ -10,6 +14,9 @@ export default function Index() {
       }}
     >
       <Text>Edit app/index.tsx to edit this screen.</Text>
+      <Button onPress={signOut}>
+        <Text>Sign out</Text>
+      </Button>
     </View>
   );
 }

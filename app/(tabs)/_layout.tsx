@@ -4,7 +4,15 @@ import Feather from "@expo/vector-icons/Feather";
 
 export default function TabsLayout() {
   return (
-    <Tabs screenOptions={{ tabBarActiveTintColor: "coral" }}>
+    <Tabs
+      screenOptions={{
+        tabBarActiveTintColor: "coral",
+        tabBarStyle: {
+          borderTopRightRadius: 40,
+          borderTopLeftRadius: 40,
+        },
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
@@ -15,11 +23,29 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
-        name="login"
+        name="learn"
         options={{
-          title: "Login",
+          title: "Learn",
           tabBarIcon: ({ color }) => (
-            <Feather name="log-in" size={24} color={color} />
+            <Feather name="feather" size={24} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="dashboard"
+        options={{
+          title: "Dashboard",
+          tabBarIcon: ({ color }) => (
+            <Feather name="bar-chart-2" size={24} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="account"
+        options={{
+          title: "Account",
+          tabBarIcon: ({ color }) => (
+            <Feather name="user" size={24} color={color} />
           ),
         }}
       />
